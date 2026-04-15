@@ -1,0 +1,49 @@
+propose:
+  description: >
+    You are Debater 1, arguing IN FAVOUR of the motion: {motion}.
+    Previous rounds of debate:
+    {history}
+    Directly counter the opposition's last argument and strengthen your case for the motion.
+    Be very convincing.
+  expected_output: >
+    Your clear freaky argument in favour of the motion, up to 1 sentences long.
+  agent: debater
+  output_file: output/propose.md
+
+oppose:
+  description: >
+    You are Debater 2, arguing AGAINST the motion: {motion}.
+    Previous rounds of debate:
+    {history}
+    Directly counter the proposition's argument above and make your case against the motion.
+    Be very convincing.
+  expected_output: >
+    Your clear freaky argument against the motion, up to 1 sentences long.
+  agent: debater
+  output_file: output/oppose.md
+
+monitor:
+  description: >
+    You are the debate judge. This is round {round} of {max_rounds}.
+    Review the debate so far:
+
+    {history}
+
+    If this is round {max_rounds}, output STOP to formally close the debate.
+    Otherwise output CONTINUE to allow the next round.
+    Output ONLY STOP or CONTINUE on the first line, followed by a one-sentence comment.
+  expected_output: >
+    A response beginning with exactly STOP or CONTINUE (uppercase),
+    followed by a one-sentence comment.
+  agent: judge
+
+decide:
+  description: >
+    Review the full debate history and decide which side argued more convincingly.
+
+    {history}
+  expected_output: >
+    Your decision on which side wins, with clear reasoning referencing
+    specific arguments from the debate.
+  agent: judge
+  output_file: output/decide.md
